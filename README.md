@@ -1,13 +1,13 @@
-# FSM to CircuitVerse Converter — GSoC 2026 POC
+# FSM to CircuitVerse Converter : GSoC 2026 POC
 
 **Project 3: FSM to Circuit Synthesizer**
-**Contributor:** [Your Name] | Electronics & Communication Engineering, Delhi
+**Contributor:** Lalit Narayan Yadav | Electronics & Communication Engineering, Delhi
 
 ---
 
 ## What this does
 
-Converts a **Moore FSM JSON** into a **CircuitVerse-compatible `.cv` circuit file** — automatically placing D Flip-Flops, logic gates, inputs, outputs, and clock on the canvas.
+Converts a **Moore FSM JSON** into a **CircuitVerse-compatible `.cv` circuit file** : automatically placing D Flip-Flops, logic gates, inputs, outputs, and clock on the canvas.
 
 ```
 FSM JSON → [Converter] → CircuitVerse .cv File
@@ -17,7 +17,7 @@ FSM JSON → [Converter] → CircuitVerse .cv File
 
 ## How it works (Step by Step)
 
-### Step 1 — Binary State Encoding
+### Step 1 : Binary State Encoding
 Assigns a unique binary code to each FSM state.
 ```
 3 states → 2 flip-flops needed (since 2¹ < 3 ≤ 2²)
@@ -27,7 +27,7 @@ GREEN  → 01
 YELLOW → 10
 ```
 
-### Step 2 — State Transition Table
+### Step 2 : State Transition Table
 Maps every (current state, input) pair to a next state.
 ```
 Current State | Input       | Next State | Encoding
@@ -36,7 +36,7 @@ GREEN         | timer_done  | YELLOW     | 10
 YELLOW        | timer_done  | RED        | 00
 ```
 
-### Step 3 — Boolean Equations
+### Step 3 : Boolean Equations
 Derives next-state logic and output logic from the transition table.
 
 **Next-State Logic (for D inputs of Flip-Flops):**
@@ -45,14 +45,14 @@ Q1_next = (state=01 AND timer_done=1)
 Q0_next = (state=00 AND timer_done=1)
 ```
 
-**Output Logic (Moore — depends only on current state):**
+**Output Logic (Moore : depends only on current state):**
 ```
 red    = (state=00)    → AND(Q1', Q0')
 green  = (state=01)    → AND(Q1', Q0)
 yellow = (state=10)    → AND(Q1,  Q0')
 ```
 
-### Step 4 — CircuitVerse JSON Generation
+### Step 4 : CircuitVerse JSON Generation
 Places components on the CV canvas using the exact `.cv` file format
 extracted from a real CircuitVerse export.
 
@@ -96,15 +96,15 @@ Output:
 
 ---
 
-## Electronics Background — Why This Approach
+## Electronics Background : Why This Approach
 
 As an Electronics & Communication Engineering student, I applied
 standard digital design methodology:
 
-1. **State minimization** — Checked for equivalent states before encoding
-2. **Binary encoding** — Used `ceil(log2(n))` bits for n states, minimizing flip-flop count
-3. **Moore machine** — Output logic depends only on current state (not inputs), simplifying the combinational logic layer
-4. **D Flip-Flop selection** — Used D-FFs because D = Q_next directly, no excitation table needed
+1. **State minimization** : Checked for equivalent states before encoding
+2. **Binary encoding** : Used `ceil(log2(n))` bits for n states, minimizing flip-flop count
+3. **Moore machine** : Output logic depends only on current state (not inputs), simplifying the combinational logic layer
+4. **D Flip-Flop selection** : Used D-FFs because D = Q_next directly, no excitation table needed
 
 Future extensions:
 - Mealy machine support
